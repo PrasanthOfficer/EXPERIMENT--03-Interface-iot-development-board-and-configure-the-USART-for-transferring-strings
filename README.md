@@ -1,12 +1,12 @@
 # EXPERIMENT--03-INTERFACING IOT DEVELOPMENT BOARD AND CONFIGURE USART FOR TRANSFERRING STRINGS 
 
-**DATE:**
+**DATE:02-12-2026**
 
-**NAME:**
+**NAME: PRASANTH T**
 
-**ROLL NO:**
+**ROLL NO:212224040243**
 
-**DEPARTMENT:**
+**DEPARTMENT:Computer Science And Engineering**
 
 ## Aim:
 
@@ -91,12 +91,44 @@ UART transmits and receives data asynchronously, meaning there is no shared cloc
 
 ## STM 32 CUBE PROGRAM :
 
+```c
+#include "main.h"
+#include "stdio.h"
+int __io_putchar(int ch)
+{
+  HAL_UART_Transmit(&huart2, (uint8_t *)&ch, 1, HAL_MAX_DELAY);
+  return ch;
+}
+UART_HandleTypeDef huart2;
+
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+static void MX_USART2_UART_Init(void);
+
+int main(void)
+{
+  HAL_Init();
+  SystemClock_Config();
+
+  MX_GPIO_Init();
+  MX_USART2_UART_Init();
+  
+  while (1)
+  {
+   
+     printf("Saveetha Engineering College\n");
+     HAL_Delay(500);
+  }
+}
+
+```
 
 
 ## Output screen shots of Serial port utility   :
- 
- 
- 
- 
+
+<img width="1152" height="826" alt="image" src="https://github.com/user-attachments/assets/bbebdb5a-b417-4524-9460-882321bd2c72" />
+
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/83c1f0b3-4aee-4c42-b780-2ad3bf294565" />
+
 ## Result :
 The IoT development board was successfully interfaced, and the USART was configured to transmit strings. The transmitted data was verified using a serial monitor, confirming proper communication.
